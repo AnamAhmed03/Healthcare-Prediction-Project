@@ -2,8 +2,8 @@
   <img src="https://img.icons8.com/ios-filled/200/4f46e5/heart-health.png" width="120" alt="Health Insurance Cost Predictor" />
 </p>
 
-<h2 align="center">InsureSight AI</h2>
-<p align="center"><b>InsureSight AI is an ML powered app for predicting health insurance premiums based on personal & medical profiles.</b></p>
+<h2 align="center">DebugInsure AI</h2>
+<p align="center"><b>DebugInsure AI is an ML powered app for predicting health insurance premiums based on personal & medical profiles.</b></p>
 
 <p align="center">
   <a href="https://streamlit.io/"><img alt="Streamlit" src="https://img.shields.io/badge/streamlit-1.43.2-ff4b4b?logo=streamlit&logoColor=white"></a>
@@ -59,16 +59,15 @@ A machine learning web application that predicts health insurance premium costs 
 insurance_premium_prediction/
 │
 ├── artifacts/
-│   ├── model_u25.joblib          # XGBoost model for age ≤ 25
-│   ├── model_others.joblib       # XGBoost model for age > 25
-│   ├── scaler_u25.joblib         # Feature scaler for age ≤ 25
-│   └── scaler_others.joblib      # Feature scaler for age > 25
+│   ├── model_young.joblib    # XGBoost model for age ≤ 25
+│   ├── model_rest.joblib     # XGBoost model for age > 25
+│   ├── scaler_young.joblib   # Feature scaler for age ≤ 25
+│   └── scaler_rest.joblib    # Feature scaler for age > 25
 │
 ├── main.py                       # Streamlit frontend application
 ├── prediction_helper.py          # Prediction logic & preprocessing
 ├── requirements.txt              # Project dependencies
 ├── .gitignore                    # Git ignore file
-├── LICENSE                       # License file
 └── README.md                     # Project documentation
 ```
 
@@ -85,8 +84,8 @@ insurance_premium_prediction/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/inv-fourier-transform/insurance-premium-prediction.git
-cd insurance-premium-prediction
+git clone https://github.com/AnamAhmed03/Healthcare-Prediction-Project.git
+cd Healthcare-Prediction-Project
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -167,8 +166,8 @@ Combined conditions (e.g., *Diabetes & Heart Disease*) are summed and normalized
 ---
 
 ### 3. Age-Based Scaling & Prediction
-- Users aged **≤ 25** use `scaler_u25` and `model_u25`  
-- Users aged **> 25** use `scaler_others` and `model_others`  
+- Users aged **≤ 25** use `scaler_young` and `model_young`  
+- Users aged **> 25** use `scaler_rest` and `model_rest`  
 
 Features are scaled using the appropriate scaler before prediction.  
 The **XGBoost regression model** returns the premium estimate.
@@ -181,8 +180,8 @@ To retrain the models with your own data:
 
 1. Prepare your dataset with the features listed above and target variable `premium_amount`
 2. Split data by age (≤25 and >25)
-3. Train separate XGBoost regressors for each age group
-4. Save models and scalers to the `artifacts/` directory using `joblib.dump()`
+3. Train separate XGBoost regressors for each age group  
+4. Save models and scalers to the `artifacts/` directory using `joblib.dump()` (e.g., `model_young`, `model_rest`, `scaler_young`, `scaler_rest`)
 
 ---
 
