@@ -1,0 +1,7 @@
+[theme]
+base = "dark"
+primaryColor = "#F59E0B"              # Amber Gold
+backgroundColor = "#121212"           # Deep Obsidian
+secondaryBackgroundColor = "#1E1E1E"  # Dark Graphite
+textColor = "#F3F4F6"                 # Soft White
+font = "sans serif"
