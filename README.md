@@ -192,12 +192,6 @@ Please open an issue or submit a pull request for improvements, bug fixes, or fe
 
 ---
 
-## License
-
-This project is licensed under the **MIT License**.
-
----
-
 🎯 *Predict your health insurance premiums with confidence using machine learning!*
 
 
